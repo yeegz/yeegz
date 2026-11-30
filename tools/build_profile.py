@@ -355,8 +355,11 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
 UPSTREAM = [("Sentry Dart", "Linux cache-directory fallback", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
             ("Drift", "Prefetch fix for repeated references", "merged"),
-            ("Firebase CLI", "Three fixes: deploy, Crashlytics, emulator", "approved")]
-STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2"}, "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF"}}
+            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved"),
+            ("Flutter", "Tool output that AI agents can read", "in review"),
+            ("Firebase JS", "Storage delete that survives a retry", "in review")]
+STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "in review": "#5F636B"},
+          "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "in review": "#A7ABB4"}}
 
 
 def tool(key, name, lang, theme):
