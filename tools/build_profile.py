@@ -252,41 +252,43 @@ def card(x, y, w, h, r, t):
 
 
 def hero(theme, tier):
+    """Centred, no portrait: GitHub shows the avatar right beside the README."""
     t, W = THEMES[theme], TIERS[tier]
     title = ("Yousof Selim, software engineer and product builder. I design, build and ship whole products. "
              "Graduating August 2027. Subang Jaya, Malaysia.")
-    pad, r = {"phone": (22, 22), "mid": (28, 24), "wide": (34, 28)}[tier]
-    photo = {"phone": 0, "mid": 150, "wide": 196}[tier]
-    size, lh = {"phone": (29, 33), "mid": (36, 40), "wide": (44, 48)}[tier]
+    pad, r = {"phone": (22, 22), "mid": (30, 24), "wide": (38, 28)}[tier]
+    size, lh = {"phone": (29, 33), "mid": (38, 42), "wide": (46, 50)}[tier]
     kick = 14 if tier == "phone" else 16
     meta = 13.5 if tier == "phone" else 15
-    tw = W - pad * 2 - (photo + 28 if photo else 0)
+    tw = W - pad * 2
+    mid = lambda v, sz, wt, tr=0.0: (W - measure(v, sz, wt, tr)) / 2
     body = []
     y = pad + kick * CAP + 2
-    body.append(text("Yousof Selim", pad, y, kick, t["ink"], 700))
     if tier == "phone":
+        body.append(text("Yousof Selim", mid("Yousof Selim", kick, 700), y, kick, t["ink"], 700))
         y += kick + 8
-        body.append(text("Software engineer & product builder", pad, y, kick, t["ink2"], 550))
+        role = "Software engineer & product builder"
+        body.append(text(role, mid(role, kick, 550), y, kick, t["ink2"], 550))
     else:
-        body.append(text(" · Software engineer & product builder", pad + measure("Yousof Selim", kick, 700),
-                         y, kick, t["ink2"], 550))
-    y += 18 + size * CAP + 4
+        name, role = "Yousof Selim", " · Software engineer & product builder"
+        x = (W - measure(name, kick, 700) - measure(role, kick, 550)) / 2
+        body += [text(name, x, y, kick, t["ink"], 700),
+                 text(role, x + measure(name, kick, 700), y, kick, t["ink2"], 550)]
+    y += 20 + size * CAP + 4
     for line in wrap("I design, build and ship whole products.", size, 750, tw, -.02):
         cut = line.find("whole")
         lead, tail = (line, "") if cut < 0 else (line[:cut], line[cut:])
+        x = mid(line, size, 750, -.02)
         if lead.strip():
-            body.append(text(lead.rstrip(), pad, y, size, t["ink"], 750, -.02))
+            body.append(text(lead.rstrip(), x, y, size, t["ink"], 750, -.02))
         if tail:
-            x = pad + (measure(lead, size, 750, -.02) if lead.strip() else 0)
-            body.append(text(tail, x, y, size, t["ink3"], 750, -.02))
+            body.append(text(tail, x + (measure(lead, size, 750, -.02) if lead.strip() else 0), y, size, t["ink3"], 750, -.02))
         y += lh
-    y += 6
+    y += 8
     for line in wrap(["Graduating August 2027", "Subang Jaya, Malaysia"], meta, 600, tw, joiner=" · "):
-        body.append(text(line, pad, y, meta, t["ink3"], 600))
+        body.append(text(line, mid(line, meta, 600), y, meta, t["ink3"], 600))
         y += meta + 8
-    h = max(y - meta - 8 + pad + 4, photo + pad * 2)
-    if photo:
-        body.append(image("hero-face.webp", W - pad - photo, (h - photo) / 2, photo, photo, photo * .26))
+    h = y - meta - 8 + pad + 4
     svg(f"hero-{theme}-{tier}.svg", W, h + LIP, title, card(0, 0, W, h, r, t) + body)
     return title
 
@@ -303,16 +305,15 @@ def button(key, theme):
     svg(f"btn-{key}-{theme}.svg", round(w + 1), h + LIP, alt, body)
 
 
-def heading(theme, tier):
+def heading(key, title, more, theme, tier):
     t, W = THEMES[theme], TIERS[tier]
     size = 20 if tier == "phone" else 22
-    more = "All projects on the site"
-    body = [text("Selected work", 0, 4 + size * CAP, size, t["ink"], 750, -.01)]
+    body = [text(title, 0, 4 + size * CAP, size, t["ink"], 750, -.01)]
     if tier != "phone":
         mw = measure(more, 14.5, 650)
         body += [text(more, W - mw - 24, 4 + size * CAP - 1, 14.5, t["ink2"], 650),
                  icon("arrow", W - 18, 4 + size * CAP / 2 - 8, 16, t["ink2"])]
-    svg(f"head-work-{theme}-{tier}.svg", W, size + 14, "Selected work. All projects on the site.", body)
+    svg(f"head-{key}-{theme}-{tier}.svg", W, size + 14, f"{title}. {more}.", body)
 
 
 def row(p, theme, tier):
@@ -347,6 +348,56 @@ def row(p, theme, tier):
     return alt
 
 
+TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "Python"),
+         ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
+
+# Upstream fixes, from the PR pages (checked 30 Nov 2026).
+UPSTREAM = [("Sentry Dart", "Linux cache-directory fallback", "merged"),
+            ("Dart Frog", "Allow header on 405 responses", "merged"),
+            ("Drift", "Prefetch fix for repeated references", "merged"),
+            ("Firebase CLI", "Three fixes: deploy, Crashlytics, emulator", "approved")]
+STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2"}, "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF"}}
+
+
+def tool(key, name, lang, theme):
+    """A small tile; five sit on one line at full width, two per line on phones."""
+    t = THEMES[theme]
+    w, h, pad, ic = 164, 60, 12, 34
+    body = card(0, 0, w, h, 16, t) + [
+        image(f"icon-{key}.webp", pad, (h - ic) / 2, ic, ic, ic * .26),
+        text(name, pad + ic + 10, h / 2 - 2, 14.5, t["ink"], 750),
+        text(lang, pad + ic + 10, h / 2 + 15, 13, t["ink3"], 600)]
+    svg(f"tool-{key}-{theme}.svg", w, h + LIP, f"{name}, open source, written in {lang}.", body)
+
+
+def upstream(theme, tier):
+    t, W = THEMES[theme], TIERS[tier]
+    pad = 16 if tier == "phone" else 20
+    body, y = [], pad
+    for i, (proj, what, st) in enumerate(UPSTREAM):
+        label = st.capitalize()
+        lw = measure(label, 13.5, 700)
+        if i:
+            body.append(f'<path d="M{pad} {num(y)}H{W - pad}" stroke="{t["ink"]}" stroke-opacity=".08"/>')
+        if tier == "phone":
+            base = y + 14 + 15 * CAP
+            body += [text(proj, pad, base, 15, t["ink"], 750),
+                     text(label, W - pad - lw, base, 13.5, STATUS[theme][st], 700),
+                     text(what, pad, base + 21, 13.5, t["ink2"], 550)]
+            y = base + 21 + 16
+        else:
+            base = y + 17 + 15 * CAP
+            col = 150 if tier == "wide" else 120
+            body += [text(proj, pad, base, 15, t["ink"], 750),
+                     text(what, pad + col, base, 14.5, t["ink2"], 550),
+                     text(label, W - pad - lw, base, 13.5, STATUS[theme][st], 700)]
+            y = base + 17
+    h = y + pad - 12
+    alt = "Upstream fixes. " + " ".join(f"{p}: {w}, {s}." for p, w, s in UPSTREAM)
+    svg(f"upstream-{theme}-{tier}.svg", W, h + LIP, alt, card(0, 0, W, h, 20, t) + body)
+    return alt
+
+
 # --- README -----------------------------------------------------------------
 
 def responsive(stem, label, href):
@@ -372,13 +423,7 @@ def block(inner):
     return f"<p>\n{inner}\n</p>"
 
 
-MORE = """**Code and showcases:** [Hostmortem](https://github.com/yeegz/hostmortem) · [Bupples](https://github.com/yeegz/Bupples-showcase) · [Planket](https://github.com/yeegz/planket-showcase) · [Keepwell](https://github.com/yeegz/keepwell-showcase) · [repostream](https://github.com/yeegz/repostream-showcase)
-
-**Open-source tools:** [Sendproof](https://github.com/yeegz/sendproof) (Rust) · [DataPassport](https://github.com/yeegz/datapassport) (Python) · [ReproPack](https://github.com/yeegz/repropack) (Go) · [SyncLab](https://github.com/yeegz/synclab) (Kotlin) · [ReadyRoom](https://github.com/yeegz/readyroom) (C#)
-
-**Upstream:** fixes merged in [Sentry Dart](https://github.com/getsentry/sentry-dart/pull/4189), [Dart Frog](https://github.com/dart-frog-dev/dart_frog/pull/1993) and [Drift](https://github.com/simolus3/drift/pull/3913); three approved at [Firebase CLI](https://github.com/firebase/firebase-tools/pulls?q=is%3Apr+author%3Ayeegz).
-
-**Writing:** [eight engineering reports](https://yousofselim.com/research/), measured on my own products, with data and scripts.
+MORE = """**Writing:** [eight engineering reports](https://yousofselim.com/research/), measured on my own products, with data and scripts.
 
 <sub>Bachelor of Software Engineering (Hons), Sunway University × Lancaster University, graduating August 2027.</sub>"""
 
@@ -391,9 +436,13 @@ def main():
     for theme in THEMES:
         for key in BUTTONS:
             button(key, theme)
+        for key, name, lang in TOOLS:
+            tool(key, name, lang, theme)
         for tier in TIERS:
             alts["hero"] = hero(theme, tier)
-            heading(theme, tier)
+            heading("work", "Selected work", "All projects on the site", theme, tier)
+            heading("os", "Open source", "More on the site", theme, tier)
+            alts["upstream"] = upstream(theme, tier)
             for p in PROJECTS:
                 alts[p["key"]] = row(p, theme, tier)
     (ASSETS / "blank.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"/>\n')
@@ -401,9 +450,14 @@ def main():
     rows = "<br>\n".join(responsive("work-" + p["key"], alts[p["key"]], p["href"]) for p in PROJECTS)
     readme = "\n\n".join([
         block(responsive("hero", alts["hero"], f"{SITE}/")),
-        block("\n".join(themed(k) for k in BUTTONS)),
+        '<p align="center">\n' + "\n".join(themed(k) for k in BUTTONS) + "\n</p>",
         block(responsive("head-work", "Selected work. All projects on the site.", f"{SITE}/#work")),
         block(rows),
+        block(responsive("head-os", "Open source. More on the site.", f"{SITE}/#open-source")),
+        block("\n".join(
+            f'<a href="https://github.com/yeegz/{k}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-{k}-dark.svg">'
+            f'<img src="assets/tool-{k}-light.svg" height="64" alt="{n}, open source, written in {l}"></picture></a>' for k, n, l in TOOLS)),
+        block(responsive("upstream", alts["upstream"], f"{SITE}/#open-source")),
         MORE,
     ]) + "\n"
     # GitHub's image proxy caches by URL, so each asset carries a hash of its bytes.
