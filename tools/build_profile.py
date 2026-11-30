@@ -353,12 +353,14 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
 
 # Upstream fixes, from the PR pages (checked 30 Nov 2026).
 UPSTREAM = [("Sentry Dart", "Linux cache-directory fallback", "merged"),
+            ("Uber NilAway", "No panic on captured type switches", "merged"),
+            ("Azure SDK for Go", "Table SAS sends its key range", "merged"),
+            ("Cloud Custodian", "Keep running past the cache limit", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
             ("Drift", "Prefetch fix for repeated references", "merged"),
-            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved"),
             ("AWS CDK", "Migrate when stacks own every resource", "approved"),
-            ("Flutter", "Tool output that AI agents can read", "in review"),
-            ("Firebase JS", "Storage delete that survives a retry", "in review")]
+            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved"),
+            ("Flutter", "Tool output that AI agents can read", "in review")]
 STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "in review": "#5F636B"},
           "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "in review": "#A7ABB4"}}
 
@@ -391,7 +393,7 @@ def upstream(theme, tier):
             y = base + 21 + 16
         else:
             base = y + 17 + 15 * CAP
-            col = 150 if tier == "wide" else 120
+            col = max(150 if tier == "wide" else 120, max(measure(p, 15, 750) for p, _, _ in UPSTREAM) + 20)
             body += [text(proj, pad, base, 15, t["ink"], 750),
                      text(what, pad + col, base, 14.5, t["ink2"], 550),
                      text(label, W - pad - lw, base, 13.5, STATUS[theme][st], 700)]
