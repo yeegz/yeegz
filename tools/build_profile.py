@@ -356,6 +356,7 @@ UPSTREAM = [("Sentry Dart", "Linux cache-directory fallback", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
             ("Drift", "Prefetch fix for repeated references", "merged"),
             ("Firebase CLI", "Deploy and Crashlytics fixes", "approved"),
+            ("AWS CDK", "Migrate when stacks own every resource", "approved"),
             ("Flutter", "Tool output that AI agents can read", "in review"),
             ("Firebase JS", "Storage delete that survives a retry", "in review")]
 STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "in review": "#5F636B"},
