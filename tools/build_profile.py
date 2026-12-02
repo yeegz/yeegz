@@ -354,13 +354,15 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
 # Upstream fixes, from the PR pages (checked 30 Nov 2026).
 UPSTREAM = [("Sentry Dart", "Linux cache-directory fallback", "merged"),
             ("Uber NilAway", "No panic on captured type switches", "merged"),
-            ("Azure SDK for Go", "Table SAS sends its key range", "merged"),
+            ("Azure SDK for Go", "Two table SAS fixes", "merged"),
+            ("gRPC Node", "Log response serialization errors", "merged"),
             ("Cloud Custodian", "Keep running past the cache limit", "merged"),
+            ("dart_style", "Dart's formatter: keep a needed space", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
             ("Drift", "Prefetch fix for repeated references", "merged"),
             ("AWS CDK", "Migrate when stacks own every resource", "approved"),
             ("Firebase CLI", "Deploy and Crashlytics fixes", "approved"),
-            ("Flutter", "Tool output that AI agents can read", "in review")]
+            ("Serverpod docs", "Rolled-back savepoints stay", "approved")]
 STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "in review": "#5F636B"},
           "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "in review": "#A7ABB4"}}
 
