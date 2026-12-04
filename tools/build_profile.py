@@ -443,7 +443,7 @@ def block(inner):
 
 UPSTREAM_LEAD = """**Independent Open-Source Contributor.** Merged upstream fixes in [Google Dart](https://github.com/dart-lang/dart_style/pull/1929) & [Flutter](https://github.com/flutter/flutter/pull/197582), [Microsoft Azure SDK](https://github.com/Azure/azure-sdk-for-go/pull/28145) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/555)."""
 
-PROJECT_LEAD = """I shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android and redesigned the [Tajweed](https://www.tajweed.tech/) lesson flow in a shared codebase with Hatem Samad. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
+PROJECT_LEAD = """I shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android and redesigned the [Tajweed](https://tajweed.site/) lesson flow in a shared codebase with Hatem Samad. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
 
 SKILL_GROUPS = """- **Product and full-stack** · TypeScript, React, Next.js, Flutter and Firebase. [Bupples](https://yousofselim.com/work/bupples/) · [Planket](https://yousofselim.com/work/planket/)
 - **Backend and systems** · Java, Spring Boot, PostgreSQL, C++20, Linux and SQLite. [Keepwell’s synthetic concurrency tests](https://yousofselim.com/work/keepwell/) · [Hostmortem’s fault lab](https://yousofselim.com/work/hostmortem/)
