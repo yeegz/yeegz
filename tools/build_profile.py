@@ -80,8 +80,8 @@ PROJECTS = [
     dict(key="planket", name="Planket", status="App Store · web",
          line="See when friends are free and send a plan in three taps.",
          stack="Next.js · Capacitor · Supabase", href=f"{SITE}/work/planket/"),
-    dict(key="keepwell", name="Keepwell", status="Live demo · pre-pilot",
-         line="Building maintenance that keeps working with no signal.",
+    dict(key="keepwell", name="Keepwell", status="Pre-pilot · synthetic data",
+         line="Offline maintenance with concurrency-tested stock reservation.",
          stack="Java · Spring Boot · PostgreSQL · Angular", href=f"{SITE}/work/keepwell/"),
     dict(key="hostmortem", name="Hostmortem", status="Open source · v0.2.2",
          line="A flight recorder for Linux boxes that says what it could not see.",
@@ -255,7 +255,7 @@ def hero(theme, tier):
     """Centred, no portrait: GitHub shows the avatar right beside the README."""
     t, W = THEMES[theme], TIERS[tier]
     title = ("Yousof Selim, software engineer and product builder. I design, build and ship whole products. "
-             "Graduating August 2027. Subang Jaya, Malaysia.")
+             "Expected August 2027. Subang Jaya, Malaysia.")
     pad, r = {"phone": (22, 22), "mid": (30, 24), "wide": (38, 28)}[tier]
     size, lh = {"phone": (29, 33), "mid": (38, 42), "wide": (46, 50)}[tier]
     kick = 14 if tier == "phone" else 16
@@ -285,7 +285,7 @@ def hero(theme, tier):
             body.append(text(tail, x + (measure(lead, size, 750, -.02) if lead.strip() else 0), y, size, t["ink3"], 750, -.02))
         y += lh
     y += 8
-    for line in wrap(["Graduating August 2027", "Subang Jaya, Malaysia"], meta, 600, tw, joiner=" · "):
+    for line in wrap(["Expected August 2027", "Subang Jaya, Malaysia"], meta, 600, tw, joiner=" · "):
         body.append(text(line, mid(line, meta, 600), y, meta, t["ink3"], 600))
         y += meta + 8
     h = y - meta - 8 + pad + 4
@@ -352,7 +352,7 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
 # Upstream fixes, from GitHub pull request states and review decisions (4 Dec 2026).
-UPSTREAM_SUMMARY = ("44 pull requests across 33 projects", "15 merged · 3 approved · 26 other open")
+UPSTREAM_SUMMARY = ("44 pull requests across 33 projects", "4 Dec 2026 · 15 merged · 29 open")
 UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
             ("Dart", "Formatter and MCP SDK fixes", "merged"),
             ("Uber NilAway", "Two fixes: closures and error reports", "merged"),
@@ -441,9 +441,18 @@ def block(inner):
     return f"<p>\n{inner}\n</p>"
 
 
+UPSTREAM_LEAD = """**Independent Open-Source Contributor.** Merged upstream fixes in [Google Dart](https://github.com/dart-lang/dart_style/pull/1929) & [Flutter](https://github.com/flutter/flutter/pull/197582), [Microsoft Azure SDK](https://github.com/Azure/azure-sdk-for-go/pull/28145) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/555)."""
+
+PROJECT_LEAD = """I shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android and redesigned the [Tajweed](https://www.tajweed.tech/) lesson flow in a shared codebase with Hatem Samad. [Recruiter brief and role-specific résumés](https://yousofselim.com/simple/)."""
+
+SKILL_GROUPS = """- **Product and full-stack** · TypeScript, React, Next.js, Flutter and Firebase. [Bupples](https://yousofselim.com/work/bupples/) · [Planket](https://yousofselim.com/work/planket/)
+- **Backend and systems** · Java, Spring Boot, PostgreSQL, C++20, Linux and SQLite. [Keepwell’s synthetic concurrency tests](https://yousofselim.com/work/keepwell/) · [Hostmortem’s fault lab](https://yousofselim.com/work/hostmortem/)
+- **Applied AI and testing** · Retrieval, grounding, re-ranking and regression tests. [Unloop’s held-out synthetic evaluation](https://yousofselim.com/work/unloop/)"""
+
+
 MORE = """**Writing:** [eight engineering reports](https://yousofselim.com/research/), measured on my own products, with data and scripts.
 
-<sub>Bachelor of Software Engineering (Hons), Sunway University × Lancaster University, graduating August 2027.</sub>"""
+<sub>Bachelor of Software Engineering (Hons), Sunway University. Dual award with Lancaster University. Expected August 2027.</sub>"""
 
 
 def main():
@@ -468,9 +477,12 @@ def main():
     rows = "<br>\n".join(responsive("work-" + p["key"], alts[p["key"]], p["href"]) for p in PROJECTS)
     readme = "\n\n".join([
         block(responsive("hero", alts["hero"], f"{SITE}/")),
+        UPSTREAM_LEAD,
+        PROJECT_LEAD,
         '<p align="center">\n' + "\n".join(themed(k) for k in BUTTONS) + "\n</p>",
         block(responsive("head-work", "Selected work. All projects on the site.", f"{SITE}/#work")),
         block(rows),
+        SKILL_GROUPS,
         block(responsive("head-os", "Open source. More on the site.", f"{SITE}/#open-source")),
         block("\n".join(
             f'<a href="https://github.com/yeegz/{k}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-{k}-dark.svg">'
