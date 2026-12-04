@@ -352,18 +352,18 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
 # Upstream fixes, from the PR pages (checked 30 Nov 2026).
-UPSTREAM = [("Sentry Dart", "Linux cache-directory fallback", "merged"),
+UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
+            ("Dart", "Formatter and MCP SDK fixes", "merged"),
             ("Uber NilAway", "Two fixes: closures and error reports", "merged"),
             ("Azure SDK for Go", "Two table SAS fixes", "merged"),
-            ("gRPC Node", "Log response serialization errors", "merged"),
+            ("gRPC", "Node error logs, Dart keepalive pings", "merged"),
+            ("Serverpod", "Release savepoints after a rollback", "merged"),
+            ("Sentry Dart", "Linux cache-directory fallback", "merged"),
             ("Cloud Custodian", "Keep running past the cache limit", "merged"),
-            ("dart_style", "Dart's formatter: keep a needed space", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
             ("Drift", "Prefetch fix for repeated references", "merged"),
-            ("Flutter", "CLI output that AI agents can read", "approved"),
             ("AWS CDK", "Migrate when stacks own every resource", "approved"),
-            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved"),
-            ("Serverpod docs", "Rolled-back savepoints stay", "approved")]
+            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved")]
 STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "in review": "#5F636B"},
           "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "in review": "#A7ABB4"}}
 
