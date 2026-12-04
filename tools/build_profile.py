@@ -351,7 +351,8 @@ def row(p, theme, tier):
 TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "Python"),
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
-# Upstream fixes, from the PR pages (checked 30 Nov 2026).
+# Upstream fixes, from GitHub pull request states and review decisions (4 Dec 2026).
+UPSTREAM_SUMMARY = ("44 pull requests across 33 projects", "15 merged · 3 approved · 26 other open")
 UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
             ("Dart", "Formatter and MCP SDK fixes", "merged"),
             ("Uber NilAway", "Two fixes: closures and error reports", "merged"),
@@ -363,9 +364,10 @@ UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
             ("Drift", "Prefetch fix for repeated references", "merged"),
             ("AWS CDK", "Migrate when stacks own every resource", "approved"),
-            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved")]
-STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "in review": "#5F636B"},
-          "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "in review": "#A7ABB4"}}
+            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved"),
+            ("LLVM (Clang)", "Prevent a generic selection crash", "open")]
+STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "open": "#5F636B"},
+          "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "open": "#A7ABB4"}}
 
 
 def tool(key, name, lang, theme):
@@ -382,12 +384,19 @@ def tool(key, name, lang, theme):
 def upstream(theme, tier):
     t, W = THEMES[theme], TIERS[tier]
     pad = 16 if tier == "phone" else 20
-    body, y = [], pad
-    for i, (proj, what, st) in enumerate(UPSTREAM):
+    width = W - 2 * pad
+    body, y = [], pad + 15 * CAP
+    for line, size, ink, weight in [(UPSTREAM_SUMMARY[0], 15, "ink", 750),
+                                    (UPSTREAM_SUMMARY[1], 13.5, "ink2", 600)]:
+        for wrapped in wrap(line, size, weight, width):
+            body.append(text(wrapped, pad, y, size, t[ink], weight))
+            y += size + 5
+    y += 2
+    col = max(150 if tier == "wide" else 120, max(measure(p, 15, 750) for p, _, _ in UPSTREAM) + 20)
+    for proj, what, st in UPSTREAM:
         label = st.capitalize()
         lw = measure(label, 13.5, 700)
-        if i:
-            body.append(f'<path d="M{pad} {num(y)}H{W - pad}" stroke="{t["ink"]}" stroke-opacity=".08"/>')
+        body.append(f'<path d="M{pad} {num(y)}H{W - pad}" stroke="{t["ink"]}" stroke-opacity=".08"/>')
         if tier == "phone":
             base = y + 14 + 15 * CAP
             body += [text(proj, pad, base, 15, t["ink"], 750),
@@ -396,13 +405,13 @@ def upstream(theme, tier):
             y = base + 21 + 16
         else:
             base = y + 17 + 15 * CAP
-            col = max(150 if tier == "wide" else 120, max(measure(p, 15, 750) for p, _, _ in UPSTREAM) + 20)
             body += [text(proj, pad, base, 15, t["ink"], 750),
                      text(what, pad + col, base, 14.5, t["ink2"], 550),
                      text(label, W - pad - lw, base, 13.5, STATUS[theme][st], 700)]
             y = base + 17
     h = y + pad - 12
-    alt = "Upstream fixes. " + " ".join(f"{p}: {w}, {s}." for p, w, s in UPSTREAM)
+    alt = ("Upstream fixes. " + ". ".join(UPSTREAM_SUMMARY).replace(" · ", ", ") + ". "
+           + " ".join(f"{p}: {w}, {s}." for p, w, s in UPSTREAM))
     svg(f"upstream-{theme}-{tier}.svg", W, h + LIP, alt, card(0, 0, W, h, 20, t) + body)
     return alt
 
