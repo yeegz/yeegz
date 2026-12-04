@@ -4,7 +4,7 @@
 
 **Independent Open-Source Contributor.** Merged upstream fixes in [Google Dart](https://github.com/dart-lang/dart_style/pull/1929) & [Flutter](https://github.com/flutter/flutter/pull/197582), [Microsoft Azure SDK](https://github.com/Azure/azure-sdk-for-go/pull/28145) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/555).
 
-I shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android and redesigned the [Tajweed](https://www.tajweed.tech/) lesson flow in a shared codebase with Hatem Samad. [Recruiter brief and role-specific résumés](https://yousofselim.com/simple/).
+I shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android and redesigned the [Tajweed](https://www.tajweed.tech/) lesson flow in a shared codebase with Hatem Samad. [Recruiter brief and résumé](https://yousofselim.com/simple/).
 
 <p align="center">
 <a href="https://yousofselim.com/Yousof-Selim-Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg?v=60b547e9"><img src="assets/btn-resume-light.svg?v=09014de7" height="48" alt="Read my résumé (PDF)"></picture></a>
