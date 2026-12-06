@@ -351,8 +351,8 @@ def row(p, theme, tier):
 TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "Python"),
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
-# Upstream fixes, from GitHub pull request states and review decisions (4 Dec 2026).
-UPSTREAM_SUMMARY = ("44 pull requests across 33 projects", "4 Dec 2026 · 15 merged · 29 open")
+# Upstream fixes, from GitHub pull request states and review decisions (6 Dec 2026).
+UPSTREAM_SUMMARY = ("45 pull requests across 34 projects", "6 Dec 2026 · 15 merged · 30 open")
 UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
             ("Dart", "Formatter and MCP SDK fixes", "merged"),
             ("Uber NilAway", "Two fixes: closures and error reports", "merged"),
