@@ -351,8 +351,8 @@ def row(p, theme, tier):
 TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "Python"),
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
-# Upstream fixes, from GitHub pull request states and review decisions (7 Dec 2026).
-UPSTREAM_SUMMARY = ("48 pull requests across 37 projects", "7 Dec 2026 · 16 merged · 32 open")
+# Upstream fixes, from GitHub pull request states and review decisions (8 Dec 2026).
+UPSTREAM_SUMMARY = ("48 pull requests across 37 projects", "8 Dec 2026 · 17 merged · 31 open")
 UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
             ("Dart", "Formatter and MCP SDK fixes", "merged"),
             ("Uber NilAway", "Three fixes: closures, errors, contracts", "merged"),
@@ -360,12 +360,12 @@ UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
             ("gRPC", "Node error logs, Dart keepalive pings", "merged"),
             ("Serverpod", "Release savepoints after a rollback", "merged"),
             ("Sentry Dart", "Linux cache-directory fallback", "merged"),
-            ("Cloud Custodian", "Keep running past the cache limit", "merged"),
+            ("Cloud Custodian", "Cache-limit and value_from fixes", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
             ("Drift", "Prefetch fix for repeated references", "merged"),
             ("AWS CDK", "Migrate when stacks own every resource", "approved"),
             ("Firebase CLI", "Deploy and Crashlytics fixes", "approved"),
-            ("LLVM (Clang)", "Prevent a generic selection crash", "open")]
+            ("LLVM (Clang)", "Prevent a generic selection crash", "approved")]
 STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "open": "#5F636B"},
           "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "open": "#A7ABB4"}}
 
