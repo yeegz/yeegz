@@ -352,7 +352,7 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
 # Upstream fixes, from GitHub pull request states and review decisions (8 Dec 2026).
-UPSTREAM_SUMMARY = ("48 pull requests across 37 projects", "8 Dec 2026 · 17 merged · 31 open")
+UPSTREAM_SUMMARY = ("50 pull requests across 39 projects", "8 Dec 2026 · 17 merged · 33 open")
 UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
             ("Dart", "Formatter and MCP SDK fixes", "merged"),
             ("Uber NilAway", "Three fixes: closures, errors, contracts", "merged"),
