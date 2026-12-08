@@ -74,21 +74,21 @@ BUTTONS = {
 
 # Selected work: one line each, the way the portfolio's work list reads.
 PROJECTS = [
+    dict(key="kalima", name="Kalima", status="Open source · v0.1.6",
+         line="Offline dictation that writes clean English, Arabic and mixed text.",
+         stack="Rust · Tauri · React · TypeScript", href=f"{SITE}/work/kalima/"),
     dict(key="bupples", name="Bupples", status="App Store · Google Play",
          line="Scan a receipt, tap who had what, settle up to the cent.",
          stack="Flutter · Firebase · Vertex AI", href=f"{SITE}/work/bupples/"),
+    dict(key="taza", name="Taza", status="Built locally · not deployed",
+         line="Customers watch their own order being made, on their phone.",
+         stack=".NET 10 · PostgreSQL · SignalR · Preact", href=f"{SITE}/work/taza/"),
+    dict(key="photoshoot", name="Photoshoot", status="Web · Windows 1.5.1",
+         line="A photobooth with 52 live effects and reactive face masks.",
+         stack="TypeScript · WebGL2 · Electron · MediaPipe", href=f"{SITE}/work/photoshoot/"),
     dict(key="planket", name="Planket", status="App Store · web",
          line="See when friends are free and send a plan in three taps.",
          stack="Next.js · Capacitor · Supabase", href=f"{SITE}/work/planket/"),
-    dict(key="keepwell", name="Keepwell", status="Pre-pilot · synthetic data",
-         line="Offline maintenance with concurrency-tested stock reservation.",
-         stack="Java · Spring Boot · PostgreSQL · Angular", href=f"{SITE}/work/keepwell/"),
-    dict(key="hostmortem", name="Hostmortem", status="Open source · v0.2.2",
-         line="A flight recorder for Linux boxes that says what it could not see.",
-         stack="C++20 · Linux · SQLite", href=f"{SITE}/work/hostmortem/"),
-    dict(key="repostream", name="repostream", status="Public showcase",
-         line="A batch and streaming data pipeline, tested by breaking it on purpose.",
-         stack="Python · DuckDB · Postgres · Redpanda", href=f"{SITE}/work/repostream/"),
 ]
 
 # --- Type -----------------------------------------------------------------
@@ -352,8 +352,9 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
 # Upstream fixes, from GitHub pull request states and review decisions (8 Dec 2026).
-UPSTREAM_SUMMARY = ("50 pull requests across 39 projects", "8 Dec 2026 · 18 merged · 32 open")
-UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
+UPSTREAM_SUMMARY = ("50 pull requests across 38 projects", "9 Dec 2026 · 19 merged · 31 open")
+UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
+            ("Flutter", "CLI output that AI agents can read", "merged"),
             ("Dart", "Formatter and MCP SDK fixes", "merged"),
             ("Uber NilAway", "Three fixes: closures, errors, contracts", "merged"),
             ("Azure SDK for Go", "Two table SAS fixes", "merged"),
@@ -362,10 +363,9 @@ UPSTREAM = [("Flutter", "CLI output that AI agents can read", "merged"),
             ("Sentry Dart", "Linux cache-directory fallback", "merged"),
             ("Cloud Custodian", "Cache-limit and value_from fixes", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
-            ("Drift", "Prefetch fix for repeated references", "merged"),
+            ("Drift", "Prefetch and SQL parser crash fixes", "merged"),
             ("AWS CDK", "Migrate when stacks own every resource", "approved"),
-            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved"),
-            ("LLVM (Clang)", "Prevent a generic selection crash", "merged")]
+            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved")]
 STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "open": "#5F636B"},
           "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "open": "#A7ABB4"}}
 
@@ -441,11 +441,11 @@ def block(inner):
     return f"<p>\n{inner}\n</p>"
 
 
-UPSTREAM_LEAD = """**Independent Open-Source Contributor.** Merged upstream fixes in [Google Dart](https://github.com/dart-lang/dart_style/pull/1929) & [Flutter](https://github.com/flutter/flutter/pull/197582), [Microsoft Azure SDK](https://github.com/Azure/azure-sdk-for-go/pull/28145) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/555)."""
+UPSTREAM_LEAD = """**Independent Open-Source Contributor.** Merged upstream fixes in [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Google Dart](https://github.com/dart-lang/dart_style/pull/1929) & [Flutter](https://github.com/flutter/flutter/pull/197582), [Microsoft Azure SDK](https://github.com/Azure/azure-sdk-for-go/pull/28145) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/555)."""
 
-PROJECT_LEAD = """I shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android and redesigned the [Tajweed](https://tajweed.site/) lesson flow in a shared codebase with Hatem Samad. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
+PROJECT_LEAD = """I built [Kalima](https://yousofselim.com/work/kalima/), an open-source offline dictation app for macOS and Windows, shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android, and redesigned the [Tajweed](https://tajweed.site/) lesson flow with Hatem Samad. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
 
-SKILL_GROUPS = """- **Product and full-stack** · TypeScript, React, Next.js, Flutter and Firebase. [Bupples](https://yousofselim.com/work/bupples/) · [Planket](https://yousofselim.com/work/planket/)
+SKILL_GROUPS = """- **Product and full-stack** · TypeScript, React, Next.js, Flutter, Firebase, Rust and Tauri. [Kalima](https://yousofselim.com/work/kalima/) · [Bupples](https://yousofselim.com/work/bupples/) · [Planket](https://yousofselim.com/work/planket/)
 - **Backend and systems** · Java, Spring Boot, PostgreSQL, C++20, Linux and SQLite. [Keepwell’s synthetic concurrency tests](https://yousofselim.com/work/keepwell/) · [Hostmortem’s fault lab](https://yousofselim.com/work/hostmortem/)
 - **Applied AI and testing** · Retrieval, grounding, re-ranking and regression tests. [Unloop’s held-out synthetic evaluation](https://yousofselim.com/work/unloop/)"""
 
