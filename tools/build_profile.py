@@ -74,7 +74,7 @@ BUTTONS = {
 
 # Selected work: one line each, the way the portfolio's work list reads.
 PROJECTS = [
-    dict(key="kalima", name="Kalima", status="Open source · v0.1.6",
+    dict(key="kalima", name="Kalima", status="Open source · v0.1.7",
          line="Offline dictation that writes clean English, Arabic and mixed text.",
          stack="Rust · Tauri · React · TypeScript", href=f"{SITE}/work/kalima/"),
     dict(key="bupples", name="Bupples", status="App Store · Google Play",
@@ -443,7 +443,7 @@ def block(inner):
 
 UPSTREAM_LEAD = """**Independent Open-Source Contributor.** Merged upstream fixes in [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Google Dart](https://github.com/dart-lang/dart_style/pull/1929) & [Flutter](https://github.com/flutter/flutter/pull/197582), [Microsoft Azure SDK](https://github.com/Azure/azure-sdk-for-go/pull/28145) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/555)."""
 
-PROJECT_LEAD = """I built [Kalima](https://yousofselim.com/work/kalima/), an open-source offline dictation app for macOS and Windows, shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android, and redesigned the [Tajweed](https://tajweed.site/) lesson flow with Hatem Samad. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
+PROJECT_LEAD = """I built [Kalima](https://yousofselim.com/work/kalima/), an open-source offline dictation app for macOS, Windows and Linux, shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android, and redesigned the [Tajweed](https://tajweed.site/) lesson flow with Hatem Samad. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
 
 SKILL_GROUPS = """- **Product and full-stack** · TypeScript, React, Next.js, Flutter, Firebase, Rust and Tauri. [Kalima](https://yousofselim.com/work/kalima/) · [Bupples](https://yousofselim.com/work/bupples/) · [Planket](https://yousofselim.com/work/planket/)
 - **Backend and systems** · Java, Spring Boot, PostgreSQL, C++20, Linux and SQLite. [Keepwell’s synthetic concurrency tests](https://yousofselim.com/work/keepwell/) · [Hostmortem’s fault lab](https://yousofselim.com/work/hostmortem/)
