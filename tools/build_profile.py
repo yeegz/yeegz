@@ -74,7 +74,7 @@ BUTTONS = {
 
 # Selected work: one line each, the way the portfolio's work list reads.
 PROJECTS = [
-    dict(key="kalima", name="Kalima", status="Open source · v0.1.7",
+    dict(key="kalima", name="Kalima", status="Open source · v0.1.8",
          line="Offline dictation that writes clean English, Arabic and mixed text.",
          stack="Rust · Tauri · React · TypeScript", href=f"{SITE}/work/kalima/"),
     dict(key="bupples", name="Bupples", status="App Store · Google Play",
@@ -351,9 +351,11 @@ def row(p, theme, tier):
 TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "Python"),
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
-# Upstream fixes, from GitHub pull request states and review decisions (8 Dec 2026).
-UPSTREAM_SUMMARY = ("50 pull requests across 38 projects", "9 Dec 2026 · 19 merged · 31 open")
+# Upstream fixes, from GitHub pull request states and review decisions (9 Dec 2026).
+UPSTREAM_SUMMARY = ("49 pull requests across 37 projects", "13 Dec 2026 · 21 merged · 28 open")
 UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
+            ("AWS CDK", "Migrate when stacks own every resource", "merged"),
+            ("Firebase CLI", "Fix 403 errors in Crashlytics MCP tools", "merged"),
             ("Flutter", "CLI output that AI agents can read", "merged"),
             ("Dart", "Formatter and MCP SDK fixes", "merged"),
             ("Uber NilAway", "Three fixes: closures, errors, contracts", "merged"),
@@ -363,9 +365,7 @@ UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
             ("Sentry Dart", "Linux cache-directory fallback", "merged"),
             ("Cloud Custodian", "Cache-limit and value_from fixes", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
-            ("Drift", "Prefetch and SQL parser crash fixes", "merged"),
-            ("AWS CDK", "Migrate when stacks own every resource", "approved"),
-            ("Firebase CLI", "Deploy and Crashlytics fixes", "approved")]
+            ("Drift", "Prefetch and SQL parser crash fixes", "merged")]
 STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "open": "#5F636B"},
           "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "open": "#A7ABB4"}}
 
@@ -441,7 +441,7 @@ def block(inner):
     return f"<p>\n{inner}\n</p>"
 
 
-UPSTREAM_LEAD = """**Independent Open-Source Contributor.** Merged upstream fixes in [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Google Dart](https://github.com/dart-lang/dart_style/pull/1929) & [Flutter](https://github.com/flutter/flutter/pull/197582), [Microsoft Azure SDK](https://github.com/Azure/azure-sdk-for-go/pull/28145) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/555)."""
+UPSTREAM_LEAD = """**Independent Open-Source Contributor.** Merged upstream fixes in [Firebase CLI](https://github.com/firebase/firebase-tools/pull/11547), [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Dart](https://github.com/dart-lang/dart_style/pull/1929), [Flutter](https://github.com/flutter/flutter/pull/197582), [Azure SDK for Go](https://github.com/Azure/azure-sdk-for-go/pull/28145) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/555)."""
 
 PROJECT_LEAD = """I built [Kalima](https://yousofselim.com/work/kalima/), an open-source offline dictation app for macOS, Windows and Linux, shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android, and redesigned the [Tajweed](https://tajweed.site/) lesson flow with Hatem Samad. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
 
