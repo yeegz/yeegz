@@ -352,7 +352,7 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
 # Upstream fixes, from GitHub pull request states and review decisions (9 Dec 2026).
-UPSTREAM_SUMMARY = ("51 pull requests across 38 projects", "14 Dec 2026 · 21 merged · 30 open")
+UPSTREAM_SUMMARY = ("51 pull requests across 38 projects", "14 Dec 2026 · 22 merged · 29 open")
 UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
             ("AWS CDK", "Migrate when stacks own every resource", "merged"),
             ("Firebase CLI", "Fix 403 errors in Crashlytics MCP tools", "merged"),
@@ -365,7 +365,8 @@ UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
             ("Sentry Dart", "Linux cache-directory fallback", "merged"),
             ("Cloud Custodian", "Cache-limit and value_from fixes", "merged"),
             ("Dart Frog", "Allow header on 405 responses", "merged"),
-            ("Drift", "Prefetch and SQL parser crash fixes", "merged")]
+            ("Drift", "Prefetch and SQL parser crash fixes", "merged"),
+            ("llama.cpp", "Keep user text marked in chat templates", "merged")]
 STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "open": "#5F636B"},
           "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "open": "#A7ABB4"}}
 
