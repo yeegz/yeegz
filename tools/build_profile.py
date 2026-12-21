@@ -352,7 +352,7 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
 # Upstream fixes, from GitHub pull request states and review decisions (9 Dec 2026).
-UPSTREAM_SUMMARY = ("51 pull requests across 38 projects", "20 Dec 2026 · 24 merged · 27 open")
+UPSTREAM_SUMMARY = ("53 pull requests across 38 projects", "21 Dec 2026 · 24 merged · 29 open")
 UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
             ("AWS CDK", "Migrate when stacks own every resource", "merged"),
             ("Firebase CLI", "Fix 403 errors in Crashlytics MCP tools", "merged"),
