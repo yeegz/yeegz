@@ -74,15 +74,15 @@ BUTTONS = {
 
 # Selected work: one line each, the way the portfolio's work list reads.
 PROJECTS = [
-    dict(key="kalima", name="Kalima", status="Open source · v0.1.8",
-         line="Offline dictation that writes clean English, Arabic and mixed text.",
+    dict(key="kalima", name="Kalima", status="Open source · v0.2.1",
+         line="Offline dictation and meeting notes for Mac, Windows and Linux.",
          stack="Rust · Tauri · React · TypeScript", href=f"{SITE}/work/kalima/"),
     dict(key="bupples", name="Bupples", status="App Store · Google Play",
          line="Scan a receipt, tap who had what, settle up to the cent.",
          stack="Flutter · Firebase · Vertex AI", href=f"{SITE}/work/bupples/"),
-    dict(key="taza", name="Taza", status="Built locally · not deployed",
-         line="Customers watch their own order being made, on their phone.",
-         stack=".NET 10 · PostgreSQL · SignalR · Preact", href=f"{SITE}/work/taza/"),
+    dict(key="hostmortem", name="Hostmortem", status="Open source · v0.2.2",
+         line="A flight recorder for Linux devices: what crashed, and in what order.",
+         stack="C++20 · SQLite · CMake · Linux", href=f"{SITE}/work/hostmortem/"),
     dict(key="photoshoot", name="Photoshoot", status="Web · Windows 1.5.1",
          line="A photobooth with 52 live effects and reactive face masks.",
          stack="TypeScript · WebGL2 · Electron · MediaPipe", href=f"{SITE}/work/photoshoot/"),
@@ -352,7 +352,7 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
 # Upstream fixes, from GitHub pull request states and review decisions (9 Dec 2026).
-UPSTREAM_SUMMARY = ("53 pull requests across 38 projects", "22 Dec 2026 · 26 merged · 27 open")
+UPSTREAM_SUMMARY = ("53 pull requests across 38 projects", "23 Dec 2026 · 26 landed · 27 open")
 UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
             ("AWS CDK", "Migrate when stacks own every resource", "merged"),
             ("Firebase CLI", "Fix 403 errors in Crashlytics MCP tools", "merged"),
@@ -445,16 +445,16 @@ def block(inner):
     return f"<p>\n{inner}\n</p>"
 
 
-UPSTREAM_LEAD = """**Independent Open-Source Contributor.** Merged upstream fixes in [Firebase CLI](https://github.com/firebase/firebase-tools/pull/11547), [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Dart](https://github.com/dart-lang/dart_style/pull/1929), [Flutter](https://github.com/flutter/flutter/pull/197582), [Azure SDK for Go](https://github.com/Azure/azure-sdk-for-go/pull/28145) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/555)."""
+UPSTREAM_LEAD = """**Software engineer, graduating August 2027.** 26 of my fixes have landed in 21 open-source projects as an independent contributor, including [Datadog’s Go tracer](https://github.com/DataDog/dd-trace-go/pull/6038), [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/33388), [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Flutter](https://github.com/flutter/flutter/pull/197582), [gRPC](https://github.com/grpc/grpc-dart/pull/871) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/566). [Every fix, with its tests and review](https://yousofselim.com/open-source/)."""
 
-PROJECT_LEAD = """I built [Kalima](https://yousofselim.com/work/kalima/), an open-source offline dictation app for macOS, Windows and Linux, shipped [Bupples](https://yousofselim.com/work/bupples/) on iOS and Android, and redesigned the [Tajweed](https://tajweed.site/) lesson flow with Hatem Samad. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
+PROJECT_LEAD = """I make [Kalima](https://yousofselim.com/work/kalima/), an open-source dictation app built on Handy by CJ Pais, and [Bupples](https://yousofselim.com/work/bupples/), a bill-splitting app on the App Store and Google Play. In December I was one of four mentors at the [Conf Muslim ’26 Hackathon](https://luma.com/5khh0pn7), and one of the teams I helped won. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
 
 SKILL_GROUPS = """- **Product and full-stack** · TypeScript, React, Next.js, Flutter, Firebase, Rust and Tauri. [Kalima](https://yousofselim.com/work/kalima/) · [Bupples](https://yousofselim.com/work/bupples/) · [Planket](https://yousofselim.com/work/planket/)
 - **Backend and systems** · Java, Spring Boot, PostgreSQL, C++20, Linux and SQLite. [Keepwell’s synthetic concurrency tests](https://yousofselim.com/work/keepwell/) · [Hostmortem’s fault lab](https://yousofselim.com/work/hostmortem/)
 - **Applied AI and testing** · Retrieval, grounding, re-ranking and regression tests. [Unloop’s held-out synthetic evaluation](https://yousofselim.com/work/unloop/)"""
 
 
-MORE = """**Writing:** [eight engineering reports](https://yousofselim.com/research/), measured on my own products, with data and scripts.
+MORE = """**Writing:** [eleven engineering reports](https://yousofselim.com/research/) with their data and scripts. The latest: [Sure and Wrong](https://yousofselim.com/research/sure-and-wrong/), on a spelling corrector that passed 616 tests and broke 35 correct sentences.
 
 <sub>Bachelor of Software Engineering (Hons), Sunway University. Dual award with Lancaster University. Expected August 2027.</sub>"""
 
