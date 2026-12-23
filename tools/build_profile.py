@@ -80,9 +80,9 @@ PROJECTS = [
     dict(key="bupples", name="Bupples", status="App Store · Google Play",
          line="Scan a receipt, tap who had what, settle up to the cent.",
          stack="Flutter · Firebase · Vertex AI", href=f"{SITE}/work/bupples/"),
-    dict(key="hostmortem", name="Hostmortem", status="Open source · v0.2.2",
-         line="A flight recorder for Linux devices: what crashed, and in what order.",
-         stack="C++20 · SQLite · CMake · Linux", href=f"{SITE}/work/hostmortem/"),
+    dict(key="pulse", name="Pulse", status="Team project · live",
+         line="A simulated city that runs on its own. Change it in plain English.",
+         stack="TypeScript · React · three.js · Gemini", href=f"{SITE}/work/pulse/"),
     dict(key="photoshoot", name="Photoshoot", status="Web · Windows 1.5.1",
          line="A photobooth with 52 live effects and reactive face masks.",
          stack="TypeScript · WebGL2 · Electron · MediaPipe", href=f"{SITE}/work/photoshoot/"),
@@ -450,7 +450,7 @@ UPSTREAM_LEAD = """**Software engineer, graduating August 2027.** 26 of my fixes
 PROJECT_LEAD = """I make [Kalima](https://yousofselim.com/work/kalima/), an open-source dictation app built on Handy by CJ Pais, and [Bupples](https://yousofselim.com/work/bupples/), a bill-splitting app I built alone, live on the App Store and Google Play in 16 languages. In December I was one of four mentors at the [Conf Muslim ’26 Hackathon](https://luma.com/5khh0pn7), and one of the teams I helped won. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
 
 SKILL_GROUPS = """- **Product and full-stack** · TypeScript, React, Next.js, Flutter, Firebase, Rust and Tauri. [Kalima](https://yousofselim.com/work/kalima/) · [Bupples](https://yousofselim.com/work/bupples/) · [Planket](https://yousofselim.com/work/planket/)
-- **Backend and systems** · Java, Spring Boot, PostgreSQL, C++20, Linux and SQLite. [Keepwell’s synthetic concurrency tests](https://yousofselim.com/work/keepwell/) · [Hostmortem’s fault lab](https://yousofselim.com/work/hostmortem/)
+- **Backend and systems** · Java, Spring Boot, PostgreSQL, C++20, Linux and SQLite. [Keepwell’s synthetic concurrency tests](https://yousofselim.com/work/keepwell/) · [Pulse’s simulation server](https://yousofselim.com/work/pulse/)
 - **Applied AI and testing** · Retrieval, grounding, re-ranking and regression tests. [Unloop’s held-out synthetic evaluation](https://yousofselim.com/work/unloop/)"""
 
 
