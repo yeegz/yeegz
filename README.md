@@ -4,7 +4,7 @@
 
 **Software engineer, graduating August 2027.** 26 of my fixes have landed in 21 open-source projects as an independent contributor, including [Datadog’s Go tracer](https://github.com/DataDog/dd-trace-go/pull/6038), [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/33388), [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Flutter](https://github.com/flutter/flutter/pull/197582), [gRPC](https://github.com/grpc/grpc-dart/pull/871) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/566). [Every fix, with its tests and review](https://yousofselim.com/open-source/).
 
-I make [Kalima](https://yousofselim.com/work/kalima/), an open-source dictation app built on Handy by CJ Pais, and [Bupples](https://yousofselim.com/work/bupples/), a bill-splitting app on the App Store and Google Play. In December I was one of four mentors at the [Conf Muslim ’26 Hackathon](https://luma.com/5khh0pn7), and one of the teams I helped won. [Recruiter brief and résumé](https://yousofselim.com/simple/).
+I make [Kalima](https://yousofselim.com/work/kalima/), an open-source dictation app built on Handy by CJ Pais, and [Bupples](https://yousofselim.com/work/bupples/), a bill-splitting app I built alone, live on the App Store and Google Play in 16 languages. In December I was one of four mentors at the [Conf Muslim ’26 Hackathon](https://luma.com/5khh0pn7), and one of the teams I helped won. [Recruiter brief and résumé](https://yousofselim.com/simple/).
 
 <p align="center">
 <a href="https://yousofselim.com/Yousof-Selim-Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg?v=60b547e9"><img src="assets/btn-resume-light.svg?v=09014de7" height="48" alt="Read my résumé (PDF)"></picture></a>
