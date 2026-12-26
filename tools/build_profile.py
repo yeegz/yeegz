@@ -352,7 +352,7 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
 # Upstream fixes, from GitHub pull request states and review decisions (9 Dec 2026).
-UPSTREAM_SUMMARY = ("53 pull requests across 38 projects", "26 Dec 2026 · 29 landed · 24 open")
+UPSTREAM_SUMMARY = ("62 pull requests across 46 projects", "26 Dec 2026 · 30 landed · 32 open")
 UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
             ("AWS CDK", "Migrate when stacks own every resource", "merged"),
             ("Firebase CLI", "CI deploys and Crashlytics 403 fixes", "merged"),
@@ -445,7 +445,7 @@ def block(inner):
     return f"<p>\n{inner}\n</p>"
 
 
-UPSTREAM_LEAD = """**Software engineer, graduating August 2027.** 29 of my fixes have landed in 23 open-source projects as an independent contributor, including [Datadog’s Go tracer](https://github.com/DataDog/dd-trace-go/pull/6038), [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/33388), [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Flutter](https://github.com/flutter/flutter/pull/197582), [gRPC](https://github.com/grpc/grpc-dart/pull/871) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/566). [Every fix, with its tests and review](https://yousofselim.com/open-source/)."""
+UPSTREAM_LEAD = """**Software engineer, graduating August 2027.** 30 of my fixes have landed in 24 open-source projects as an independent contributor, including [Datadog’s Go tracer](https://github.com/DataDog/dd-trace-go/pull/6038), [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/33388), [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Flutter](https://github.com/flutter/flutter/pull/197582), [gRPC](https://github.com/grpc/grpc-dart/pull/871) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/566). [Every fix, with its tests and review](https://yousofselim.com/open-source/)."""
 
 PROJECT_LEAD = """I make [Kalima](https://yousofselim.com/work/kalima/), an open-source dictation app built on Handy by CJ Pais, and [Bupples](https://yousofselim.com/work/bupples/), a bill-splitting app I built alone, live on the App Store and Google Play in 16 languages. [Tajweed](https://yousofselim.com/work/tajweed/) teaches Quran recitation to **2,900+ learners** on its leaderboard: I design it, build the front end, make the artwork and help it grow, with Hatem Samad. In December I was one of four mentors at the [Conf Muslim ’26 Hackathon](https://luma.com/5khh0pn7), and one of the teams I helped won. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
 
