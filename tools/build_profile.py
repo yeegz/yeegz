@@ -352,9 +352,9 @@ TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "P
          ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
 
 # Upstream fixes, from GitHub pull request states and review decisions (9 Dec 2026).
-UPSTREAM_SUMMARY = ("63 pull requests across 47 projects", "28 Dec 2026 · 30 landed · 33 open")
+UPSTREAM_SUMMARY = ("64 pull requests across 48 projects", "29 Dec 2026 · 31 landed · 33 open")
 UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
-            ("AWS CDK", "Migrate when stacks own every resource", "merged"),
+            ("AWS CDK", "Clear error if stacks own it all", "merged"),
             ("Firebase CLI", "CI deploys and Crashlytics 403 fixes", "merged"),
             ("Flutter", "Agent-readable CLI, go_router paths", "merged"),
             ("Dart", "Formatter and MCP SDK fixes", "merged"),
@@ -369,7 +369,9 @@ UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
             ("llama.cpp", "Keep user text marked in chat templates", "merged"),
             ("PostgreSQL for Dart", "Keep the connection on multi-result queries", "merged"),
             ("Datadog", "Close order in the Go tracer’s Sarama hooks", "merged"),
-            ("PowerSync", "Keep web sync running after a tab closes", "merged")]
+            ("PowerSync", "Keep web sync running after a tab closes", "merged"),
+            ("pnpm", "Separate peers in dependency cycles", "merged"),
+            ("Maven Surefire", "Timeout stops hung test processes", "merged")]
 STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "open": "#5F636B"},
           "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "open": "#A7ABB4"}}
 
@@ -445,9 +447,9 @@ def block(inner):
     return f"<p>\n{inner}\n</p>"
 
 
-UPSTREAM_LEAD = """**Software engineer, graduating August 2027.** 30 of my fixes have landed in 24 open-source projects as an independent contributor, including [Datadog’s Go tracer](https://github.com/DataDog/dd-trace-go/pull/6038), [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/33388), [LLVM Clang](https://github.com/llvm/llvm-project/pull/248784), [Flutter](https://github.com/flutter/flutter/pull/197582), [gRPC](https://github.com/grpc/grpc-dart/pull/871) and [Uber NilAway](https://github.com/uber-go/nilaway/pull/566). [Every fix, with its tests and review](https://yousofselim.com/open-source/)."""
+UPSTREAM_LEAD = """**Software engineer, graduating August 2027.** I build whole products, from the screens to the backend and the release. 31 of my fixes have also landed in 25 open-source projects, as a volunteer: [LLVM](https://github.com/llvm/llvm-project/pull/248784) and projects from [AWS](https://github.com/aws/aws-cdk-cli/pull/2188), [Google](https://github.com/firebase/firebase-tools/pull/11546), [Microsoft](https://github.com/Azure/azure-sdk-for-go/pull/28145), [Uber](https://github.com/uber-go/nilaway/pull/566), [Datadog](https://github.com/DataDog/dd-trace-go/pull/6038) and [Apache](https://github.com/apache/maven-surefire/pull/3665), among others. [Every fix, with its tests and review](https://yousofselim.com/open-source/)."""
 
-PROJECT_LEAD = """I make [Kalima](https://yousofselim.com/work/kalima/), an open-source dictation app built on Handy by CJ Pais, and [Bupples](https://yousofselim.com/work/bupples/), a bill-splitting app I built alone, live on the App Store and Google Play in 16 languages. [Tajweed](https://yousofselim.com/work/tajweed/) teaches Quran recitation and has **5,900+ users**: I design it, build the front end, make the artwork and help it grow, with Hatem Samad. In December I was one of four mentors at the [Conf Muslim ’26 Hackathon](https://luma.com/5khh0pn7), and one of the teams I helped won. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
+PROJECT_LEAD = """I make [Kalima](https://yousofselim.com/work/kalima/), an open-source dictation app built on Handy by CJ Pais, and [Bupples](https://yousofselim.com/work/bupples/), a bill-splitting app I built alone, live on the App Store and Google Play in 16 languages. [Tajweed](https://yousofselim.com/work/tajweed/) teaches Quran recitation and has **5,900+ users**: with Hatem Samad, I design it and built most of its onboarding, practice and reward system, the review scheduler and the word matching for recitations. In December I was one of four mentors at the [Conf Muslim ’26 Hackathon](https://luma.com/5khh0pn7). Four of the teams I helped reached the top ten, and one won. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
 
 SKILL_GROUPS = """- **Product and full-stack** · TypeScript, React, Next.js, Flutter, Firebase, Rust and Tauri. [Kalima](https://yousofselim.com/work/kalima/) · [Bupples](https://yousofselim.com/work/bupples/) · [Tajweed](https://yousofselim.com/work/tajweed/) · [Planket](https://yousofselim.com/work/planket/)
 - **Backend and systems** · Java, Spring Boot, PostgreSQL, C++20, Linux and SQLite. [Keepwell’s synthetic concurrency tests](https://yousofselim.com/work/keepwell/) · [Pulse’s simulation server](https://yousofselim.com/work/pulse/)
