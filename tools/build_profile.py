@@ -74,19 +74,16 @@ BUTTONS = {
 
 # Selected work: one line each, the way the portfolio's work list reads.
 PROJECTS = [
-    dict(key="kalima", name="Kalima", status="Open source · v0.3.0",
-         line="Offline dictation and meeting notes for Mac, Windows and Linux.",
-         stack="Rust · Tauri · React · TypeScript", href=f"{SITE}/work/kalima/"),
     dict(key="bupples", name="Bupples", status="App Store · Google Play",
          line="Scan a receipt, tap who had what, settle up to the cent.",
-         stack="Flutter · Firebase · Vertex AI", href=f"{SITE}/work/bupples/"),
+         stack="Flutter · Firebase · TypeScript", href=f"{SITE}/work/bupples/"),
     dict(key="tajweed", name="Tajweed", status="Web · 5,900+ users",
-         line="Learn to recite the Quran, one short lesson at a time.",
+         line="Learn to recite the Quran in short lessons. Built with Hatem Samad.",
          stack="Next.js · React · TypeScript", href=f"{SITE}/work/tajweed/"),
-    dict(key="pulse", name="Pulse", status="Team project · live",
-         line="A simulated city that runs on its own. Change it in plain English.",
-         stack="TypeScript · React · three.js · Gemini", href=f"{SITE}/work/pulse/"),
-    dict(key="planket", name="Planket", status="App Store · web",
+    dict(key="kalima", name="Kalima", status="Open source",
+         line="Offline dictation for Mac, Windows and Linux. Built on Handy by CJ Pais.",
+         stack="Rust · Tauri · React · TypeScript", href=f"{SITE}/work/kalima/"),
+    dict(key="planket", name="Planket", status="App Store · Web",
          line="A shared calendar where friends see each other’s day.",
          stack="Next.js · Capacitor · Supabase", href=f"{SITE}/work/planket/"),
 ]
@@ -255,7 +252,7 @@ def hero(theme, tier):
     """Centred, no portrait: GitHub shows the avatar right beside the README."""
     t, W = THEMES[theme], TIERS[tier]
     title = ("Yousof Selim, software engineer and product builder. I design, build and ship whole products. "
-             "Expected August 2027. Subang Jaya, Malaysia.")
+             "Sunway × Lancaster University. Graduating August 2027.")
     pad, r = {"phone": (22, 22), "mid": (30, 24), "wide": (38, 28)}[tier]
     size, lh = {"phone": (29, 33), "mid": (38, 42), "wide": (46, 50)}[tier]
     kick = 14 if tier == "phone" else 16
@@ -285,7 +282,7 @@ def hero(theme, tier):
             body.append(text(tail, x + (measure(lead, size, 750, -.02) if lead.strip() else 0), y, size, t["ink3"], 750, -.02))
         y += lh
     y += 8
-    for line in wrap(["Expected August 2027", "Subang Jaya, Malaysia"], meta, 600, tw, joiner=" · "):
+    for line in wrap(["Sunway × Lancaster University", "Graduating August 2027"], meta, 600, tw, joiner=" · "):
         body.append(text(line, mid(line, meta, 600), y, meta, t["ink3"], 600))
         y += meta + 8
     h = y - meta - 8 + pad + 4
@@ -308,12 +305,12 @@ def button(key, theme):
 def heading(key, title, more, theme, tier):
     t, W = THEMES[theme], TIERS[tier]
     size = 20 if tier == "phone" else 22
-    body = [text(title, 0, 4 + size * CAP, size, t["ink"], 750, -.01)]
+    body = [text(title, 0, 18 + size * CAP, size, t["ink"], 750, -.01)]
     if tier != "phone":
         mw = measure(more, 14.5, 650)
-        body += [text(more, W - mw - 24, 4 + size * CAP - 1, 14.5, t["ink2"], 650),
-                 icon("arrow", W - 18, 4 + size * CAP / 2 - 8, 16, t["ink2"])]
-    svg(f"head-{key}-{theme}-{tier}.svg", W, size + 14, f"{title}. {more}.", body)
+        body += [text(more, W - mw - 24, 18 + size * CAP - 1, 14.5, t["ink2"], 650),
+                 icon("arrow", W - 18, 18 + size * CAP / 2 - 8, 16, t["ink2"])]
+    svg(f"head-{key}-{theme}-{tier}.svg", W, size + 18, f"{title}. {more}.", body)
 
 
 def row(p, theme, tier):
@@ -348,43 +345,15 @@ def row(p, theme, tier):
     return alt
 
 
-TOOLS = [("sendproof", "Sendproof", "Rust"), ("datapassport", "DataPassport", "Python"),
-         ("repropack", "ReproPack", "Go"), ("synclab", "SyncLab", "Kotlin"), ("readyroom", "ReadyRoom", "C#")]
-
-# Upstream fixes, from GitHub pull request states and review decisions (9 Dec 2026).
-UPSTREAM_SUMMARY = ("64 pull requests across 48 projects", "29 Dec 2026 · 31 landed · 33 open")
-UPSTREAM = [("LLVM (Clang)", "Prevent a generic selection crash", "merged"),
-            ("AWS CDK", "Clear error if stacks own it all", "merged"),
-            ("Firebase CLI", "CI deploys and Crashlytics 403 fixes", "merged"),
-            ("Flutter", "Agent-readable CLI, go_router paths", "merged"),
-            ("Dart", "Formatter and MCP SDK fixes", "merged"),
-            ("Uber NilAway", "Three fixes: closures, errors, contracts", "merged"),
-            ("Azure SDK for Go", "Two table SAS fixes", "merged"),
-            ("gRPC", "Node error logs, Dart keepalive pings", "merged"),
-            ("Serverpod", "Release savepoints after a rollback", "merged"),
-            ("Sentry Dart", "Linux cache-directory fallback", "merged"),
-            ("Cloud Custodian", "Cache-limit and value_from fixes", "merged"),
-            ("Dart Frog", "Allow header on 405 responses", "merged"),
-            ("Drift", "Prefetch and SQL parser crash fixes", "merged"),
-            ("llama.cpp", "Keep user text marked in chat templates", "merged"),
-            ("PostgreSQL for Dart", "Keep the connection on multi-result queries", "merged"),
-            ("Datadog", "Close order in the Go tracer’s Sarama hooks", "merged"),
-            ("PowerSync", "Keep web sync running after a tab closes", "merged"),
-            ("pnpm", "Separate peers in dependency cycles", "merged"),
-            ("Maven Surefire", "Timeout stops hung test processes", "merged")]
-STATUS = {"light": {"merged": "#0A7A4E", "approved": "#1767C2", "open": "#5F636B"},
-          "dark": {"merged": "#5FD3A0", "approved": "#7DB8FF", "open": "#A7ABB4"}}
-
-
-def tool(key, name, lang, theme):
-    """A small tile; five sit on one line at full width, two per line on phones."""
-    t = THEMES[theme]
-    w, h, pad, ic = 164, 60, 12, 34
-    body = card(0, 0, w, h, 16, t) + [
-        image(f"icon-{key}.webp", pad, (h - ic) / 2, ic, ic, ic * .26),
-        text(name, pad + ic + 10, h / 2 - 2, 14.5, t["ink"], 750),
-        text(lang, pad + ic + 10, h / 2 + 15, 13, t["ink3"], 600)]
-    svg(f"tool-{key}-{theme}.svg", w, h + LIP, f"{name}, open source, written in {lang}.", body)
+# Upstream fixes: one row per company, from GitHub pull request states. The rest
+# are on the site, which the heading links to.
+UPSTREAM_SUMMARY = ("31 fixes landed in 25 projects", "Volunteer work, as of 29 December 2026")
+UPSTREAM = [("LLVM", "Fixed a Clang crash on C code that doesn’t compile."),
+            ("AWS", "Gave CDK’s migrate command a clear message when stacks already own every resource."),
+            ("Google", "Made Firebase deploys in CI use a setting’s default instead of failing."),
+            ("Microsoft", "Fixed two bugs in the Azure SDK for Go that broke signed links to tables."),
+            ("Uber", "Cut false alarms in NilAway, a nil checker for Go."),
+            ("Datadog", "Fixed a race in the Go tracer when a Kafka producer closes.")]
 
 
 def upstream(theme, tier):
@@ -397,27 +366,22 @@ def upstream(theme, tier):
         for wrapped in wrap(line, size, weight, width):
             body.append(text(wrapped, pad, y, size, t[ink], weight))
             y += size + 5
-    y += 2
-    col = max(150 if tier == "wide" else 120, max(measure(p, 15, 750) for p, _, _ in UPSTREAM) + 20)
-    for proj, what, st in UPSTREAM:
-        label = st.capitalize()
-        lw = measure(label, 13.5, 700)
+    y += 4
+    col = max(measure(p, 15, 750) for p, _ in UPSTREAM) + 28
+    for org, what in UPSTREAM:
         body.append(f'<path d="M{pad} {num(y)}H{W - pad}" stroke="{t["ink"]}" stroke-opacity=".08"/>')
-        if tier == "phone":
-            base = y + 14 + 15 * CAP
-            body += [text(proj, pad, base, 15, t["ink"], 750),
-                     text(label, W - pad - lw, base, 13.5, STATUS[theme][st], 700),
-                     text(what, pad, base + 21, 13.5, t["ink2"], 550)]
-            y = base + 21 + 16
-        else:
-            base = y + 17 + 15 * CAP
-            body += [text(proj, pad, base, 15, t["ink"], 750),
-                     text(what, pad + col, base, 14.5, t["ink2"], 550),
-                     text(label, W - pad - lw, base, 13.5, STATUS[theme][st], 700)]
-            y = base + 17
-    h = y + pad - 12
-    alt = ("Upstream fixes. " + ". ".join(UPSTREAM_SUMMARY).replace(" · ", ", ") + ". "
-           + " ".join(f"{p}: {w}, {s}." for p, w, s in UPSTREAM))
+        phone = tier == "phone"
+        base = y + 16 + 15 * CAP
+        body.append(text(org, pad, base, 15, t["ink"], 750))
+        x = pad if phone else pad + col
+        if phone:
+            base += 21
+        for i, ln in enumerate(wrap(what, 14.5, 550, W - pad - x)):
+            base += 20 if i else 0
+            body.append(text(ln, x, base, 14.5, t["ink2"], 550))
+        y = base + 16
+    h = y + pad - 14
+    alt = ("Open-source fixes. " + ". ".join(UPSTREAM_SUMMARY) + ". " + " ".join(f"{p}: {w}" for p, w in UPSTREAM))
     svg(f"upstream-{theme}-{tier}.svg", W, h + LIP, alt, card(0, 0, W, h, 20, t) + body)
     return alt
 
@@ -447,18 +411,9 @@ def block(inner):
     return f"<p>\n{inner}\n</p>"
 
 
-UPSTREAM_LEAD = """**Software engineer, graduating August 2027.** I build whole products, from the screens to the backend and the release. 31 of my fixes have also landed in 25 open-source projects, as a volunteer: [LLVM](https://github.com/llvm/llvm-project/pull/248784) and projects from [AWS](https://github.com/aws/aws-cdk-cli/pull/2188), [Google](https://github.com/firebase/firebase-tools/pull/11546), [Microsoft](https://github.com/Azure/azure-sdk-for-go/pull/28145), [Uber](https://github.com/uber-go/nilaway/pull/566), [Datadog](https://github.com/DataDog/dd-trace-go/pull/6038) and [Apache](https://github.com/apache/maven-surefire/pull/3665), among others. [Every fix, with its tests and review](https://yousofselim.com/open-source/)."""
+INTRO = "I’m a software engineering student who builds apps for things that bug me: the screens, the backend and the release."
 
-PROJECT_LEAD = """I make [Kalima](https://yousofselim.com/work/kalima/), an open-source dictation app built on Handy by CJ Pais, and [Bupples](https://yousofselim.com/work/bupples/), a bill-splitting app I built alone, live on the App Store and Google Play in 16 languages. [Tajweed](https://yousofselim.com/work/tajweed/) teaches Quran recitation and has **5,900+ users**: with Hatem Samad, I design it and built most of its onboarding, practice and reward system, the review scheduler and the word matching for recitations. In December I was one of four mentors at the [Conf Muslim ’26 Hackathon](https://luma.com/5khh0pn7). Four of the teams I helped reached the top ten, and one won. [Recruiter brief and résumé](https://yousofselim.com/simple/)."""
-
-SKILL_GROUPS = """- **Product and full-stack** · TypeScript, React, Next.js, Flutter, Firebase, Rust and Tauri. [Kalima](https://yousofselim.com/work/kalima/) · [Bupples](https://yousofselim.com/work/bupples/) · [Tajweed](https://yousofselim.com/work/tajweed/) · [Planket](https://yousofselim.com/work/planket/)
-- **Backend and systems** · Java, Spring Boot, PostgreSQL, C++20, Linux and SQLite. [Keepwell’s synthetic concurrency tests](https://yousofselim.com/work/keepwell/) · [Pulse’s simulation server](https://yousofselim.com/work/pulse/)
-- **Applied AI and testing** · Retrieval, grounding, re-ranking and regression tests. [Unloop’s held-out synthetic evaluation](https://yousofselim.com/work/unloop/)"""
-
-
-MORE = """**Writing:** [eleven engineering reports](https://yousofselim.com/research/) with their data and scripts. The latest: [Sure and Wrong](https://yousofselim.com/research/sure-and-wrong/), on a spelling corrector that passed 616 tests and broke 35 correct sentences.
-
-<sub>Bachelor of Software Engineering (Hons), Sunway University. Dual award with Lancaster University. Expected August 2027.</sub>"""
+CLOSING = f"""In December I mentored at the [Conf Muslim ’26 Hackathon](https://luma.com/5khh0pn7). Four of the teams I helped reached the top ten, and one won. I also write [engineering reports]({SITE}/research/), with their data and scripts."""
 
 
 def main():
@@ -469,12 +424,10 @@ def main():
     for theme in THEMES:
         for key in BUTTONS:
             button(key, theme)
-        for key, name, lang in TOOLS:
-            tool(key, name, lang, theme)
         for tier in TIERS:
             alts["hero"] = hero(theme, tier)
-            heading("work", "Selected work", "All projects on the site", theme, tier)
-            heading("os", "Open source", "More on the site", theme, tier)
+            heading("work", "Selected work", "All projects", theme, tier)
+            heading("os", "Open source", "Every fix", theme, tier)
             alts["upstream"] = upstream(theme, tier)
             for p in PROJECTS:
                 alts[p["key"]] = row(p, theme, tier)
@@ -483,18 +436,13 @@ def main():
     rows = "<br>\n".join(responsive("work-" + p["key"], alts[p["key"]], p["href"]) for p in PROJECTS)
     readme = "\n\n".join([
         block(responsive("hero", alts["hero"], f"{SITE}/")),
-        UPSTREAM_LEAD,
-        PROJECT_LEAD,
         '<p align="center">\n' + "\n".join(themed(k) for k in BUTTONS) + "\n</p>",
-        block(responsive("head-work", "Selected work. All projects on the site.", f"{SITE}/#work")),
+        INTRO,
+        block(responsive("head-work", "Selected work. All projects.", f"{SITE}/work/")),
         block(rows),
-        SKILL_GROUPS,
-        block(responsive("head-os", "Open source. More on the site.", f"{SITE}/#open-source")),
-        block("\n".join(
-            f'<a href="https://github.com/yeegz/{k}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-{k}-dark.svg">'
-            f'<img src="assets/tool-{k}-light.svg" height="64" alt="{n}, open source, written in {l}"></picture></a>' for k, n, l in TOOLS)),
-        block(responsive("upstream", alts["upstream"], f"{SITE}/#open-source")),
-        MORE,
+        block(responsive("head-os", "Open source. Every fix.", f"{SITE}/open-source/")),
+        block(responsive("upstream", alts["upstream"], f"{SITE}/open-source/")),
+        CLOSING,
     ]) + "\n"
     # GitHub's image proxy caches by URL, so each asset carries a hash of its bytes.
     def bust(m):
