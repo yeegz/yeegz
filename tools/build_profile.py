@@ -81,7 +81,7 @@ PROJECTS = [
          line="Learn to recite the Quran in short lessons. Built with Hatem Samad.",
          stack="Next.js · React · TypeScript", href=f"{SITE}/work/tajweed/"),
     dict(key="kalima", name="Kalima", status="Open source",
-         line="Offline dictation for Mac, Windows and Linux. Built on Handy by CJ Pais.",
+         line="Offline dictation, meeting notes and scripts. Built on Handy by CJ Pais.",
          stack="Rust · Tauri · React · TypeScript", href=f"{SITE}/work/kalima/"),
     dict(key="planket", name="Planket", status="App Store · Web",
          line="A shared calendar where friends see each other’s day.",
